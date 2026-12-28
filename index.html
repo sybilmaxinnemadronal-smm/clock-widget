@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clock and date</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800&display=swap" rel="stylesheet">
+<style>
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+    box-sizing: border-box; padding: 5vmin 6vmin 9vmin; overflow: hidden;
+    color: #fff; text-shadow: 0 1px 4px #0006;
+    font: 800 min(8vw, 13.5vh)/1.2 Nunito, ui-rounded, "Arial Rounded MT Bold", sans-serif;
+    /* Your GIF: keep it in the same folder, named background.gif */
+    background:
+      url("background.gif") center / cover no-repeat,
+      #12618f;
+    border-radius: 12vmin;
+  }
+</style>
+</head>
+<body>
+  <div id="date"></div>
+  <div id="time"></div>
+  <script>
+    function tick() {
+      const now = new Date();
+      document.getElementById("time").textContent =
+        now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+      document.getElementById("date").textContent =
+        now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
